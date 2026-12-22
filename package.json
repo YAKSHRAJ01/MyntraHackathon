@@ -1,0 +1,24 @@
+{
+  "name": "thread-outfit-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest",
+    "react-router-dom": "latest",
+    "express": "^5.1.0",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^13.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
