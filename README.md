@@ -13,7 +13,8 @@ React + Vite fashion storefront demo.
 
 ## Deploy to Vercel
 
-Import this repository in Vercel and use the project root as the root directory. The included `vercel.json` builds the Vite site and keeps React Router routes working; `api/ada.mjs` serves Ada as a server-side Vercel Function. In the Vercel project settings, add `OPENAI_API_KEY` under Environment Variables for Preview and Production, then redeploy. Optionally set `OPENAI_MODEL`; the default is `gpt-6.3-astra`. Do not put the key in frontend code or commit it. The Vercel API function currently uses in-memory request throttling, and demo store persistence remains browser-local.
+Import this repository in Vercel and use the project root as the root directory. Set the Production Branch to `codex/thread-storefront`.
+ The included `vercel.json` builds the Vite site and keeps React Router routes working; `api/ada.mjs` serves Ada as a server-side Vercel Function. In the Vercel project settings, add `OPENAI_API_KEY` under Environment Variables for Preview and Production, then redeploy. Optionally set `OPENAI_MODEL`; the default is `gpt-6.3-astra`. Do not put the key in frontend code or commit it. The Vercel API function currently uses in-memory request throttling, and demo store persistence remains browser-local.
 
 Ada uses the OpenAI Responses API from the server when `OPENAI_API_KEY` is set. It receives the user’s chat and the sample product catalog; profile measurements and saved orders are not sent. Web search is enabled only when the user asks for current or web-based information. Without a key, Ada uses the built-in local Thread helper.
 
