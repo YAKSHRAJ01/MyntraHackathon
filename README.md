@@ -1,15 +1,17 @@
-# Thread storefront (React + Express + Firebase)
+# Thread storefront (React + Express + Firebase, deployable on Vercel)
 
-## Firebase setup (once)
-1. console.firebase.google.com: create a project.
-2. Authentication > Sign-in method: enable Email/Password.
-3. Firestore Database: create database (production mode, region asia-south1). In Rules, paste `firestore.rules` and publish.
-4. Project settings > General: add a Web app, copy the config into `.env` (copy `.env.example`).
-5. Project settings > Service accounts: Generate new private key, save as `server/serviceAccountKey.json`. Never share or commit it.
+## Firebase (once)
+1. In the Firebase console, enable Authentication > Email/Password and create a Firestore database.
+2. Publish `firestore.rules` (the browser never touches the database directly).
+3. Project settings > Service accounts > Generate new private key. Keep it secret.
 
-## Run (Node 20.19+)
-Terminal 1: `cd server`, `npm install`, copy `.env.example` to `.env`, `npm run seed` (once), `npm run dev`
-Terminal 2: in the project root, `npm install`, `npm run dev`
+## Run locally (Node 22+)
+1. `cp .env.example .env` and fill in the four VITE_FIREBASE_ values.
+2. Save the private key as `server/serviceAccountKey.json`.
+3. `npm ci` then `npm run dev`, and open http://localhost:5173
 
-## API
-GET /api/health, /api/products (public). Needs login: GET/PUT /api/me, GET/POST /api/orders, POST /api/feedback.
+## Deploy to Vercel
+1. Add these environment variables in Project Settings: the four VITE_FIREBASE_ values,
+   `FIREBASE_SERVICE_ACCOUNT` (the whole key file contents), and optionally `OPENAI_API_KEY`.
+2. `npx vercel` for a preview, `npx vercel --prod` to publish.
+3. In Firebase > Authentication > Settings > Authorized domains, add your Vercel domain.

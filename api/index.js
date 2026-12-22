@@ -1,4 +1,4 @@
 import { createApp } from '../server/app.js';
-import { db, verify } from '../server/firebase.js';
+import { getServices } from '../server/firebase.js';
 
-export default createApp(db, verify);
+export default createApp(getServices);
