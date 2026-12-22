@@ -1,9 +1,9 @@
 import express from 'express';
 
-const SIZES = ['S', 'M', 'L', 'XL'];
+const SIZES = ['S', 'M', 'L', 'XL', 'One size'];
 const text = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 const list = v => (Array.isArray(v) ? v.filter(Number.isInteger).slice(0, 100) : []);
-const salePrice = p => Math.round(p.price * 0.7);
+const salePrice = p => Math.round(p.price * (1 - (Number(p.discount) || 0) / 100));
 
 export function createApp(db, verify) {
   const app = express();

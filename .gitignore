@@ -1,4 +1,7 @@
-node_modules
-dist
+node_modules/
+dist/
+.data/
 .env
-serviceAccountKey.json
+!.env.example
+.vercel/
+server/serviceAccountKey.json

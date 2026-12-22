@@ -19,7 +19,6 @@ export async function login({ name, email, password }) {
     try {
       const { user } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(user, { displayName: name });
-      location.reload(); // so the header shows the new name
     } catch (err) {
       throw err.code === 'auth/email-already-in-use' ? new Error('Wrong password') : err;
     }
